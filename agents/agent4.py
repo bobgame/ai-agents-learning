@@ -1,3 +1,4 @@
+# 导入必要的模块
 import os
 from typing import List, TypedDict, Literal
 from pydantic import BaseModel, Field
@@ -6,7 +7,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
 
-# Setup Ollama LLM
+# 设置Ollama LLM
 llm = ChatOllama(
     model="llama3.2",
     callbacks=[StreamingStdOutCallbackHandler()],
@@ -14,22 +15,22 @@ llm = ChatOllama(
     verbose=True
 )
 
-# Define the schema for structured output to use as routing logic
+# 定义用于结构化输出的模式，作为路由逻辑
 
-# Define the state for the graph
+# 定义图的状态
 
-# Define nodes for each task
+# 为每个任务定义节点
     
-    # Parse the result to determine the task
+    # 解析结果以确定任务
 
-# Define conditional edge function for routing
+# 定义条件边函数用于路由
 
-# Add edges
+# 添加边
 
-# Compile the workflow
+# 编译工作流
 chain = workflow.compile()
 
-# Example usage
+# 示例用法
 inputs = {
     "messages": [
         HumanMessage(content="Translate 'Hello, how are you?' to French."),
@@ -39,15 +40,15 @@ inputs = {
 }
 
 for message in inputs["messages"]:
-    # Invoke the workflow with proper initial state structure
+    # 使用适当的初始状态结构调用工作流
     initial_state = {"messages": [message], "task": "", "response": ""}
     
-    # Run the workflow and capture results
+    # 运行工作流并捕获结果
     result = chain.invoke(initial_state)
     
     print(f"\nInput: {message.content}")
     
-    # Safely access keys in case of missing data
+    # 安全访问键，以防数据缺失
     response = result.get("response", "[No response generated]")
     
     print(f"Task: {result['task']}")

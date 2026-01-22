@@ -1,12 +1,14 @@
+# 导入必要的模块
 import asyncio
 import ollama
 import random
 
-# Define a learning agent
+# 定义学习代理类
 class LearningAgent:
     def __init__(self):
+        # 初始化历史数据和最优库存水平
         self.historical_data = []
-        self.optimal_inventory_level = 200  # Example optimal level
+        self.optimal_inventory_level = 200  # 示例最优水平
     
     async def learn(self, inventory_level, sales):
         """

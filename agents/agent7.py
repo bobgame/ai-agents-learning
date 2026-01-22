@@ -1,22 +1,24 @@
+# 导入必要的模块
 import pandas as pd
 import json
 import litellm
 
-# ── Model config ──
+# ── 模型配置 ──
 MODEL = "ollama/llama3.2"
 
-# ── Color helpers ──
-BLUE = "\033[94m"    # User
-BRIGHT_GREEN = "\033[92m"  # Action
-BRIGHT_RED = "\033[91m"   # Thought
-BOLD_CYAN = "\033[1;96m"   # Agent
+# ── 颜色助手 ──
+BLUE = "\033[94m"    # 用户
+BRIGHT_GREEN = "\033[92m"  # 动作
+BRIGHT_RED = "\033[91m"   # 思考
+BOLD_CYAN = "\033[1;96m"   # 代理
 RESET = "\033[0m"
-# ── Tool: Load office data ────────────────────────────────
+# ── 工具：加载办公室数据 ────────────────────────────────
 
-# ── Tool: Analyze using canonical query strings ───────────
+# ── 工具：使用规范查询字符串分析 ───────────
 
-# ── LLM Planner: normalize query into canonical form ──
+# ── LLM规划器：将查询规范化为规范形式 ──
 def llm_decide_next_action(user_query: str, memory: list, data_loaded: bool) -> str:
+    # 使用LLM决定下一个动作
     history = "\n".join([f"User: {m['user']}\nAgent: {m['agent']}" for m in memory])
     prompt = f"""
 You are a helpful AI assistant for analyzing office data.
@@ -32,8 +34,9 @@ You {"already have" if data_loaded else "do not have"} the data loaded.
 """
 
 
-# ── Main agent loop ──
+# ── 主代理循环 ──
 def main():
+    # 主代理循环函数
     data_loaded = False
     data = None
     memory = []
@@ -49,6 +52,7 @@ def main():
         current_query = user_query
 
         while True:
+            # 调用LLM决定下一个动作
             llm_response = llm_decide_next_action(current_query, memory, data_loaded)
 
             try:
